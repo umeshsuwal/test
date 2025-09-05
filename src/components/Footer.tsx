@@ -9,7 +9,10 @@ export default function Footer() {
           {/* Brand Section */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="text-2xl font-bold text-foreground">SajhaMela</span>
+              <span className="text-2xl font-bold text-foreground"
+                style={{ fontFamily: 'Rosmatika, sans-serif' }}>
+                SajhaMela
+              </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Connecting IT students with amazing opportunities. Never miss another hackathon, workshop, or seminar.
