@@ -1,9 +1,12 @@
-// src/components/EventCard.tsx
+
+"use client";
 
 import { Calendar, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { motion } from 'framer-motion'
+
 
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -68,10 +71,16 @@ export default function EventCard({
             <span className="line-clamp-1">{event.location}</span>
           </div>
         )}
-
-        <Button asChild className="mt-4 w-full">
-          <Link href={event.href ?? `/events/${event.id}`}>View details</Link>
-        </Button>
+      
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="mt-4 w-full bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+          onClick={() => window.location.href = event.href ?? `/events/${event.id}`}
+        >
+          View details
+        </motion.button>
+        
       </CardContent>
     </Card>
   );
