@@ -79,6 +79,7 @@ const mockEvents = [
     image: "/images/image6.png"
   },
   {
+
   id: 7,
   title: "Global Hackathon 2025",
   organizer: "Tech Innovators Hub",
@@ -90,6 +91,7 @@ const mockEvents = [
   price: "Free",
   image: "/images/image7.png"
 }
+
 ]
 
 // Filter options
@@ -132,7 +134,8 @@ export default function EventsPage() {
   // Apply filtering and sorting
   const filteredEvents = events.filter(event => {
     const typeMatch = selectedTypes.length === 0 || selectedTypes.includes(event.type)
-    const priceMatch = selectedPrices.length === 0 || selectedPrices.includes(event.price)
+    const priceMatch = selectedPrices.length === 0 || 
+                      (selectedTypes.includes("Hackathon") ? selectedPrices.includes(event.price) : true)
     const searchMatch =
       event.title.toLowerCase().includes(searchQuery.toLowerCase())
 
@@ -200,28 +203,30 @@ export default function EventsPage() {
                   type="checkbox"
                   checked={selectedTypes.includes(type)}
                   onChange={() => toggleFilter(type, selectedTypes, setSelectedTypes)}
-                  className="h-4 w-4 text-blue-100 border-gray-300 rounded"
+                  className="h-4 w-4 text-blue-600 border-gray-300 rounded"
                 />
                 <span className="text-gray-700">{type}</span>
               </label>
             ))}
           </div>
 
-          {/* Price Filters */}
-          <div className="mb-6">
-            <h3 className="font-medium mb-2">Price</h3>
-            {priceOptions.map(price => (
-              <label key={price} className="flex items-center gap-2 mb-2">
-                <input
-                  type="checkbox"
-                  checked={selectedPrices.includes(price)}
-                  onChange={() => toggleFilter(price, selectedPrices, setSelectedPrices)}
-                  className="h-4 w-4 text-blue-600 border-gray-300 rounded"
-                />
-                <span className="text-gray-700">{price}</span>
-              </label>
-            ))}
-          </div>
+          {/* Price Filters - Only show when Hackathon is selected */}
+          {selectedTypes.includes("Hackathon") && (
+            <div className="mb-6">
+              <h3 className="font-medium mb-2">Price</h3>
+              {priceOptions.map(price => (
+                <label key={price} className="flex items-center gap-2 mb-2">
+                  <input
+                    type="checkbox"
+                    checked={selectedPrices.includes(price)}
+                    onChange={() => toggleFilter(price, selectedPrices, setSelectedPrices)}
+                    className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+                  />
+                  <span className="text-gray-700">{price}</span>
+                </label>
+              ))}
+            </div>
+          )}
 
           {/* Sorting Options */}
           <div>

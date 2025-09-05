@@ -67,6 +67,17 @@ export default function EventForm({ onSubmit, initialData, isLoading = false }: 
     }
   }, [initialData]);
 
+  // Clear prizes when category changes from Hackathon
+  useEffect(() => {
+    if (formData.category !== "Hackathon" && formData.prizes) {
+      setFormData(prev => ({ ...prev, prizes: "" }));
+      // Also clear any prizes error if present
+      if (errors.prizes) {
+        setErrors(prev => ({ ...prev, prizes: "" }));
+      }
+    }
+  }, [formData.category, errors.prizes]);
+
   // Close time picker when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -123,7 +134,10 @@ export default function EventForm({ onSubmit, initialData, isLoading = false }: 
     if (!formData.category) newErrors.category = "Category is required";
     if (!formData.requirements.trim()) newErrors.requirements = "Requirements are required";
     if (!formData.whatToExpect.trim()) newErrors.whatToExpect = "What to expect is required";
-    if (!formData.prizes.trim()) newErrors.prizes = "Prizes information is required";
+    // Only require prizes for Hackathon events
+    if (formData.category === "Hackathon" && !formData.prizes.trim()) {
+      newErrors.prizes = "Prizes information is required for hackathons";
+    }
     if (!formData.organizer.trim()) newErrors.organizer = "Organizer information is required";
     
     if (formData.date && new Date(formData.date) < today) {
@@ -372,21 +386,24 @@ export default function EventForm({ onSubmit, initialData, isLoading = false }: 
             {errors.whatToExpect && <p className="mt-1 text-sm text-red-600">{errors.whatToExpect}</p>}
           </div>
 
-          <div className="md:col-span-2">
-            <label htmlFor="prizes" className="block mb-2 text-sm font-medium text-gray-900">
-              Prizes *
-            </label>
-            <input
-            type= "integer"
-              id="prizes"
-              name="prizes"
-              value={formData.prizes}
-              onChange={handleChange}
-              className={`bg-gray-50 border ${errors.prizes ? 'border-red-500' : 'border-gray-300'} text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5`}
-              placeholder="What prizes or rewards are available for participants?"
-            ></input>
-            {errors.prizes && <p className="mt-1 text-sm text-red-600">{errors.prizes}</p>}
-          </div>
+          {/* Conditionally render prizes field only for Hackathon */}
+          {formData.category === "Hackathon" && (
+            <div className="md:col-span-2">
+              <label htmlFor="prizes" className="block mb-2 text-sm font-medium text-gray-900">
+                Prizes *
+              </label>
+              <input
+                type="text"
+                id="prizes"
+                name="prizes"
+                value={formData.prizes}
+                onChange={handleChange}
+                className={`bg-gray-50 border ${errors.prizes ? 'border-red-500' : 'border-gray-300'} text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5`}
+                placeholder="What prizes or rewards are available for participants?"
+              />
+              {errors.prizes && <p className="mt-1 text-sm text-red-600">{errors.prizes}</p>}
+            </div>
+          )}
 
           <div className="md:col-span-2">
             <label htmlFor="organizer" className="block mb-2 text-sm font-medium text-gray-900">
