@@ -33,7 +33,7 @@ export default function HomePage() {
               variant="outline"
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
             >
-              <Link href="/organizer/create">
+              <Link href="/events/create">
                 <Calendar className="w-4 h-4 mr-2" />
                 Create Event
               </Link>
