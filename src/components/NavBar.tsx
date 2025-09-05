@@ -10,7 +10,10 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <span className="text-xl font-bold text-blue-500">SajhaMela</span>
+            <span className="text-xl font-bold text-blue-500"
+              style={{ fontFamily: 'Rosmatika, sans-serif' }}>
+              SajhaMela
+            </span>
           </Link>
 
           {/* Right Navigation */}
