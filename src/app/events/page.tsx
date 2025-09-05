@@ -180,14 +180,14 @@ export default function EventsPage() {
       <div className="flex flex-1 bg-gray-50">
         
         {/* Sidebar Filters */}
-        <aside className="w-72 bg-white shadow-lg border-r p-6 hidden md:block">
+        <aside className="w-72 bg-white shadow-lg border-r p-6 hidden md:block sticky top-16 h-screen overflow-y-auto">
           <h2 className="text-xl font-semibold mb-4">Filters</h2>
 
           {/* Search Bar */}
           <div className="mb-6">
             <input
               type="text"
-              placeholder="Search by title or organizer..."
+              placeholder="Search by event title/type"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-200"

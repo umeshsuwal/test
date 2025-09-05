@@ -101,7 +101,7 @@ export default function WorkshopStep({
           onClick={nextStep}
           className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-6"
         >
-          Review & Submit
+          Next
         </Button>
       </div>
     </div>

@@ -9,6 +9,7 @@ interface ReviewStepProps {
   onInputChange: (field: keyof RegistrationData, value: string) => void;
   prevStep: () => void;
   isRegistering: boolean;
+  onRegister: (e: React.FormEvent) => void;
 }
 
 export default function ReviewStep({ 

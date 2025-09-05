@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
@@ -14,6 +16,7 @@ import WorkshopStep from "./registration/WorkshopStep"
 import SeminarConferenceStep from "./registration/SeminarConferenceStep"
 import TeamDetailsStep from "./registration/TeamDetailsStep"
 import ReviewStep from "./registration/ReviewStep"
+import PaymentStep from "./registration/PaymentStep"
 
 interface RegistrationModalProps {
   isOpen: boolean
@@ -44,28 +47,22 @@ export default function RegistrationModal({
   
   // Determine event type for conditional fields
   const eventType = eventData.category?.toLowerCase() || 'general';
-  
-  const nextStep = () => {
-    setCurrentStep(prev => prev + 1);
-  };
-  
-  const prevStep = () => {
-    setCurrentStep(prev => prev - 1);
-  };
+  const price = Number(eventData.price) || 0;
+  const isPaidEvent = eventData.isPaid ?? price > 0;
+
+  const nextStep = () => setCurrentStep(prev => prev + 1);
+  const prevStep = () => setCurrentStep(prev => prev - 1);
 
   const handleTeamSizeChange = (value: string) => {
     const size = parseInt(value);
     setTeamSize(size);
-    
-    // Add or remove team members based on the new size
+
     const newTeamMembers = [...teamMembers];
     if (size > newTeamMembers.length) {
-      // Add new members
       for (let i = newTeamMembers.length; i < size; i++) {
         newTeamMembers.push({ name: '', email: '', phone: '', role: '', resume: null });
       }
     } else {
-      // Remove extra members
       newTeamMembers.splice(size);
     }
     setTeamMembers(newTeamMembers);
@@ -85,9 +82,11 @@ export default function RegistrationModal({
     }
   };
 
-  // Determine total steps based on event type
-  const totalSteps = eventType.includes('hackathon') ? 4 : 3;
+  // Base steps
+  const baseSteps = eventType.includes('hackathon') ? 4 : 3;
+  const totalSteps = isPaidEvent ? baseSteps + 1 : baseSteps;
 
+// Remove the form's onSubmit and handle submission only in review step
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-2xl bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-xl border-0 overflow-hidden">
@@ -101,17 +100,17 @@ export default function RegistrationModal({
             Complete the form below to secure your spot at this event.
           </DialogDescription>
           
-          {/* Progress Steps */}
           <ProgressSteps 
             currentStep={currentStep} 
             totalSteps={totalSteps}
             eventType={eventType}
+            isPaidEvent={isPaidEvent}
           />
         </DialogHeader>
 
         <Separator className="bg-slate-200" />
 
-        <form onSubmit={onRegister} className="space-y-4 py-4 px-6 max-h-[70vh] overflow-y-auto">
+        <div className="space-y-4 py-4 px-6 max-h-[70vh] overflow-y-auto">
           {/* Step 1: Personal Information */}
           {currentStep === 1 && (
             <PersonalInfoStep 
@@ -135,7 +134,7 @@ export default function RegistrationModal({
                 />
               )}
               
-              {eventType.includes('workshop') && (
+              {(eventType.includes('workshop') || eventType.includes('seminar')) && (
                 <WorkshopStep 
                   registrationData={registrationData}
                   onInputChange={onInputChange}
@@ -144,7 +143,7 @@ export default function RegistrationModal({
                 />
               )}
               
-              {(eventType.includes('seminar') || eventType.includes('conference')) && (
+              {(eventType.includes('meetup') || eventType.includes('conference')) && (
                 <SeminarConferenceStep 
                   registrationData={registrationData}
                   onInputChange={onInputChange}
@@ -252,6 +251,17 @@ export default function RegistrationModal({
             />
           )}
           
+          {/* Payment Step (only if event is paid) */}
+          {isPaidEvent && currentStep === totalSteps - 1 && (
+            <PaymentStep
+              onContinue={(method) => {
+                onInputChange("paymentMethod" as keyof RegistrationData, method)
+                nextStep()
+              }}
+              prevStep={prevStep}
+            />
+          )}
+
           {/* Final Step: Review and Submit */}
           {currentStep === totalSteps && (
             <ReviewStep 
@@ -261,9 +271,10 @@ export default function RegistrationModal({
               onInputChange={onInputChange}
               prevStep={prevStep}
               isRegistering={isRegistering}
+              onRegister={onRegister} // Pass the register function to ReviewStep
             />
           )}
-        </form>
+        </div>
       </DialogContent>
     </Dialog>
   )

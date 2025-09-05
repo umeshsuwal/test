@@ -70,7 +70,7 @@ export default function EventHeader({ eventData }: EventHeaderProps) {
               {eventData.type}
             </Badge>
             <Badge variant="outline" className="bg-emerald-500 text-white border-0">
-              {eventData.price}
+              {eventData.isPaid ? `NPR ${eventData.price}` : "Free"}
             </Badge>
           </div>
           <h1 className="text-3xl font-bold mb-2">{eventData.title}</h1>

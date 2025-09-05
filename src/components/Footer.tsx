@@ -1,14 +1,16 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-card border-t border-border py-12 px-4">
+    <footer className="bg-card border-t border-border py-12 px-4 mt-14">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Section */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
+            <Image src="/logo.png" alt="SajhaMela Logo" width={80} height={80} />
               <span className="text-2xl font-bold text-foreground"
                 style={{ fontFamily: 'Rosmatika, sans-serif' }}>
                 SajhaMela

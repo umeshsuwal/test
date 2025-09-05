@@ -41,7 +41,8 @@ export interface Event {
   capacity: number
   type: string
   category: string // This is what RegistrationModal expects
-  price: string
+  price?: number | string
+  isPaid?: boolean
   image: string
   description: string
   aboutEvent: string
@@ -84,6 +85,7 @@ export interface RegistrationData {
   communications: string
   otherCollege: string
   skills: string
+  paymentMethod?: string
   // New fields for explicit event start/end times
   startDate: string
   endDate: string

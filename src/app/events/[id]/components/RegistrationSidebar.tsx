@@ -109,7 +109,7 @@ export default function RegistrationSidebar({ eventData, onRegisterClick }: Regi
           <div className="text-center mb-6">
             <div className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl shadow-sm border border-blue-100">
               <Tag className="w-4 h-4 text-blue-600 mr-2" />
-              <span className="text-xl font-bold text-blue-700">{eventData.price}</span>
+              <span className="text-xl font-bold text-blue-700">{eventData.isPaid ? `NPR ${eventData.price}` : "Free"}</span>
             </div>
           </div>
 
