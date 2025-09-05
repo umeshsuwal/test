@@ -22,9 +22,12 @@ myHeaders.append("Content-Type", "application/json");
 
 const raw = JSON.stringify({
   "title": formData.title,
-  "date": "2025-09-05T14:30:00Z",
-  "description": "hello sir"
+  "time": formData.time, 
+  "location": formData.location,
+  "category": formData.category,
+  "description": formData.description
 });
+
 
 const requestOptions = {
   method: "POST",
@@ -33,7 +36,7 @@ const requestOptions = {
   redirect: "follow"
 };
 
-fetch("http://localhost:3000/api/events?limit=10", requestOptions)
+fetch("http://localhost:3001/api/events?limit=10", requestOptions)
   .then((response) => response.text())
   .then((result) => console.log(result))
   .catch((error) => console.error(error));
