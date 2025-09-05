@@ -77,7 +77,19 @@ const mockEvents = [
     type: "Meetup",
     price: "Free",
     image: "/images/image6.png"
-  }
+  },
+  {
+  id: 7,
+  title: "Global Hackathon 2025",
+  organizer: "Tech Innovators Hub",
+  startDate: "2025-12-05",
+  startTime: "09:00",
+  location: "Silicon Valley Innovation Center",
+  participants: 250,
+  type: "Hackathon",
+  price: "Free",
+  image: "/images/image7.png"
+}
 ]
 
 // Filter options
