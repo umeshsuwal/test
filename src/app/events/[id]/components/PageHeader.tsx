@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Share2, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ShareModal } from "@/components/ShareFunction"
+import Link from "next/link"
 
 interface PageHeaderProps {
   eventId?: string | number
@@ -20,9 +21,13 @@ export default function PageHeader({ eventId, eventTitle }: PageHeaderProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-xl font-bold bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent">
-                  Sajhamela
-                </span>
+                {/* Logo */}
+                <Link href="/" className="flex items-center space-x-2">
+                  <span className="text-xl font-bold text-blue-500"
+                    style={{ fontFamily: 'Rosmatika, sans-serif' }}>
+                    SajhaMela
+                  </span>
+                </Link>
               </div>
             </div>
             <div className="flex items-center gap-2">
