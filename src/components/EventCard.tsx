@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 
-export type EventBasic = {
+export type EventDetails = {
   id: string | number;
   title: string;
   date?: string; // ISO: "2025-09-20"
@@ -18,7 +18,7 @@ export default function EventCard({
   event,
   className,
 }: {
-  event: EventBasic;
+  event: EventDetails;
   className?: string;
 }) {
   const dateStr = event.date
