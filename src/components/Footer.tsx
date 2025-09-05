@@ -46,7 +46,7 @@ export default function Footer() {
             <h4 className="font-semibold text-foreground mb-4">For Organizers</h4>
             <ul className="space-y-2 text-sm">
               {[
-                { name: "Create Event", href: "/organizer/create" },
+                { name: "Create Event", href: "/events/create" },
                 { name: "Organizer Dashboard", href: "/organizer/dashboard" },
                 { name: "Pricing", href: "#" },
                 { name: "Resources", href: "#" },
