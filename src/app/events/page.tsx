@@ -79,29 +79,19 @@ const mockEvents = [
     image: "/images/image6.png"
   },
   {
-    id: 7,
-    title: "Global Hackathon 2025",
-    organizer: "Tech Innovators",
-    startDate: "2025-12-05",
-    startTime: "10:00",
-    location: "Virtual Event",
-    participants: "1000",
-    type: "Hackathon",
-    price: "Free",
-    image: "/images/image7.png"
-  },
-  {
-    id: 8,
-    title: "AI Hackathon Challenge",
-    organizer: "AI Research Lab",
-    startDate: "2025-11-10",
-    startTime: "09:00",
-    location: "San Francisco Tech Hub",
-    participants: "500",
-    type: "Hackathon",
-    price: "Paid",
-    image: "/images/image8.png"
-  }
+
+  id: 7,
+  title: "Global Hackathon 2025",
+  organizer: "Tech Innovators Hub",
+  startDate: "2025-12-05",
+  startTime: "09:00",
+  location: "Silicon Valley Innovation Center",
+  participants: 250,
+  type: "Hackathon",
+  price: "Free",
+  image: "/images/image7.png"
+}
+
 ]
 
 // Filter options
